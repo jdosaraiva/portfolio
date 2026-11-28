@@ -27,10 +27,13 @@ Abrir http://localhost:5173
 - Nginx: `/etc/nginx/sites-available/devsaraiva.cloud`
 - HTTPS: Let's Encrypt via certbot, renovação automática (`certbot.timer`)
 
+A chave tem senha e fica carregada no `ssh-agent` do Windows (`ssh-add`).
+O `ssh` do Git Bash não usa esse agente; por isso o deploy chama o `ssh.exe` do Windows.
+
 Deploy (rodar de dentro de `portfolio/`, no Git Bash):
 
 ```bash
-tar czf - index.html assets | ssh devsaraiva 'tar xzf - -C /var/www/devsaraiva.cloud && chown -R www-data:www-data /var/www/devsaraiva.cloud'
+tar czf - index.html assets | /c/Windows/System32/OpenSSH/ssh.exe devsaraiva 'tar xzf - -C /var/www/devsaraiva.cloud && chown -R www-data:www-data /var/www/devsaraiva.cloud'
 ```
 
 Obs.: o `curl` do Git Bash no Windows (Schannel) falha no HTTPS deste site;
